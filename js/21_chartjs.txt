@@ -4,14 +4,12 @@ to install
 	npm i chart.js
 to import
 	import Chart from "chart.js/auto";
-	It loads all available Chart.js components (which is very convenient) but disallows tree-shaking
-	if you want to register only necessary components and get a minimal bundle,
-		see: https://www.chartjs.org/docs/latest/getting-started/usage.html#tree-shaking
+	see "* bundle optimization"
 When you import chart.js, you will get a Chart class on the window object.
  	So, you will be able to create a new instance of Chart as follows: new Chart().
 
 
-* import Chart from "chart.js/auto" will fail without a module bundler
+* import Chart from "chart.js/auto"; will fail without a module bundler
 we installed it with npm but did not use a module bundler
 	chart.js is installed but import statement is failed
 	the chart could not be created
@@ -64,6 +62,10 @@ What's important, however, is to have the same number of items in the "labels" a
 
 notice that with the options object, Y axis starts at 0
 without it, Y axis would start at the lowest value provided
+	update: we deleted the options object, and Y axis still started at 0
+	then, gave "false" to beginAtZero property and Y axis started at the lowest value of the data array
+	it seems "true" is already default value for beginAtZero property
+	so, we don't actually need the options object in that case
 
 
 * re-render the chart
@@ -72,14 +74,59 @@ You can use the chartInstance.update() on subsequent renders
 don't forget to update the data array within the chart first
 then call .update()
 
+// main.js
+import Chart from "chart.js/auto";
+
+const ctx = document.getElementById('myChart');
+const btn = document.querySelector("button");
+
+const myChart =  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+      datasets: [{
+        label: '# of Votes',
+        data: [12, 19, 3, 5, 2, 3],
+        borderWidth: 1
+      }]
+    },
+  });
+
+btn.addEventListener("click", () => {
+  myChart.data.datasets[0].data[0] += 3;
+  myChart.update();
+});
+
+
+// index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vite-project</title>
+  </head>
+  <body>
+    <div>
+      <canvas id="myChart"></canvas>
+    </div>
+    <button style="height: 40px; width: 40px;">Click</button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
 
 * destroy the chart
 you can call chartInstance.destroy() to destroy the chart
+	this does not delete the <canvas> element
+	it deletes the chart within the <canvas> element
 
 
 * bundle optimization
 import Chart from "chart.js/auto";
-this import loads all available Chart.js components (which is very convenient) but disallows tree-shaking
+this import statement loads all available Chart.js components (which is very convenient) but disallows tree-shaking
 if you want to register only necessary components and get a minimal bundle,
 	see: https://www.chartjs.org/docs/latest/getting-started/usage.html#tree-shaking
 
@@ -103,6 +150,6 @@ LinearScale,
 );
 
 
-for the requirements of Bar Charts and other type of Charts,
+for the requirements of Bar Charts and other chart types,
 	see: https://www.chartjs.org/docs/latest/getting-started/integration.html#bundle-optimization
 add Tooltip if you want to show the data when hovering over the bars

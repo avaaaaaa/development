@@ -9,6 +9,7 @@ module bundlers are sometimes called build tools
 ** Dependency Resolution
 
 These tools understand all of your imports and thus they can resolve your dependencies which means when you import "lodash" (an example library), webpack will resolve that import and find the actual file that needs to be imported (for example, ./node_modules/lodash/dist/lodash.min.js).
+see "* import Chart from "chart.js/auto"; will fail without a module bundler" from 21_chartjs
 
 
 ** Dependency Graph
