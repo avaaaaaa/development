@@ -102,7 +102,7 @@ class AppNavbar extends LitElement {
         console.log(typeof this.theme, this.theme);	// string dark
         console.log(typeof this._number, this._number);	// number 2
         console.log(typeof this._boolean, this._boolean); // boolean true
-        return html`<h1>user id:${this.theme + this._boolean + this._number}</h1>`;
+        return html`<h1>${this.theme + this._boolean + this._number}</h1>`;
     }
 }
 

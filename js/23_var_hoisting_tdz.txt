@@ -54,11 +54,11 @@ function sayHello() {
 sayHello();
 
 
-The code you write above, will be transformed in the JavaScript compiler to the following:
+The code above will be transformed in the JavaScript compiler to the following:
 
 
 function sayHello() {
-    var message; //this is hoisting
+    var message; // this is hoisting
     console.log(message); // undefined
     message = "Hello World";
     console.log(message); // "Hello World"
@@ -74,7 +74,7 @@ You should not rely on this behavior.
 
 * Temporal Dead Zone (TDZ)
 
-While variables defined with "let" and "const" are also hoisted, you cannot access them before they're defined
+While variables defined with "let" and "const" are also hoisted, you cannot access them before they're declared
 because they don't get a default value.
 
 It describes the time between the start of a block (for example a function or a module) and the declaration of a variable with "let" or "const" within that block. During this period called temporal dead zone, if you try to access the variable, a runtime error will occur.
@@ -86,7 +86,13 @@ let name = "Sam";
 
 The code above will throw an error saying that the variable name cannot be accessed before it is declared. So any line of code that uses the variable name before it was defined will fail because "name" is in the Temporal Dead Zone.
 
-It's what you would expect from variables, this is normal behavior.
+this is what you would expect from variables.
+
+update:
+	i don't get why the variables defined with let/const are hoisted at all
+	because when they are hoisted, they wait in the TDZ until they are declared
+	and we cannot access them while they are in the TDZ 
+	so, what's the point of hoisting then?
 
 
 * function hoisting

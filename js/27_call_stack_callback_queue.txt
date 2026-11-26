@@ -1,8 +1,8 @@
 * call stack
 javascript starts interpreting the code from top to bottom
 when it encounters a function & method call, it pushes the call to the top of the call stack
-until the call stack is empty, the calls in the stack will be executed in LIFO order
 once the call is completed, it will be popped off from the stack
+until the call stack is empty, the calls in the stack will be executed in LIFO order
 
 
 * callback queue
@@ -18,7 +18,7 @@ when there is no more calls in the stack, it will be added to the stack from the
 
 
 * JavaScript is single-threaded, which means that it can process instructions one instruction at a time.
-Quick note: it is possible to spawn a Web Worker which allows you to run computations in parallel, but that has specific use cases and you cannot access the DOM from the Web Worker.
+Quick note: it is possible to spawn a Web Worker which allows you to run computations in parallel, but that has specific use cases and you cannot access the DOM from Web Workers.
 
 Since JavaScript is single-threaded, it needs to be able to:
     Run the JavaScript code you give it
@@ -70,8 +70,10 @@ it is a task that keeps checking if there are any items in the callback queue an
 ** a note on microtasks & the microtask queue
 There's actually a second queue called the microtask queue, which has higher priority than the callback queue.
 Promise callbacks (.then, .catch, .finally) go into this queue
+	update: promise callbacks here are probably resolve & reject rather than then & catch & finally
+	see ** notice the unexpected outcome
 setTimeout, setInterval, and DOM events go into the regular callback queue you've been learning about.
-After each task finishes and the call stack is empty, the event loop empties the entire microtask queue before picking up the next task from the callback queue.
+After each task finishes and the call stack is emptied, the event loop empties the entire microtask queue before picking up the next task from the callback queue.
 
 
 console.log("A");
@@ -80,7 +82,7 @@ Promise.resolve().then(() => console.log("C"));
 console.log("D");
 
 
-the output would be:
+output:
 A
 D
 C
@@ -89,6 +91,71 @@ B
 The Promise callback runs before the setTimeout callback, even though the setTimeout was scheduled first.
 because the microtask queue has higher priority than the callback queue
 
+
+** notice the unexpected output
+this time B printed out before C
+it seems .then .catch or .finally don't make promises higher priority than regular callbacks as claimed before
+	i think the promise callbacks there meant to be resolve() and reject()
+	in this case, resolve is within setTimeout and it didn't get prioritized
+	so i assume setTimeouts are equal to each other, and they are registered top to bottom to the callback queue
+	but, when we delete setTimeout and directly put resolve() instead, this time resolve gets prioritized
+		the output in this case was ADCB
+
+
+const wait = ms => {
+	return new Promise(resolve => {
+		setTimeout(resolve, ms);
+	});
+}
+
+console.log("A");
+setTimeout(() => {console.log("B")}, 0);
+wait(0).then(() => {console.log("C")});
+console.log("D");
+
+output:
+A
+D
+B
+C
+
+
+**
+const func = () => {
+	return new Promise(resolve => {
+		console.log("A");
+		setTimeout(() => {console.log("B")}, 0);
+		resolve();
+		console.log("D");
+	});
+}
+
+func().then(() => {console.log("C")});
+
+output:
+A
+D
+C
+B
+
+
+**
+const func = () => {
+	return new Promise(resolve => {
+		console.log("A");
+		setTimeout(() => {console.log("B")}, 0);
+		setTimeout(resolve, 0);
+		console.log("D");
+	});
+}
+
+func().then(() => {console.log("C")});
+
+output:
+A
+D
+B
+C
 
 ** recommended videos
 https://www.youtube.com/watch?v=8aGhZQkoFbQ

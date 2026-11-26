@@ -1,5 +1,5 @@
 * Web Components allow us to create our own custom reusable HTML elements
-they will then encapsulate all the styles, logic & functionality so that it becomes reusable
+they will encapsulate all the styles, logic & functionality so that it becomes reusable
 You'd then be able to use this web component anywhere in your app by using it the same way you use HTML Elements
 
 Here's how your app would look like when using Components
@@ -196,7 +196,7 @@ document.body.appendChild(element);
 An HTML template (<template>) lets you define the code (mostly HTML & CSS) of a Web Component.
 HTML Templates do not render until they're appended into an element.
 
-creating the template (within <body></body>):
+creating a template (within <body></body>):
 <template id="dashboard-template">
     <style>
         p {
@@ -223,7 +223,7 @@ window.customElements.define("dashboard-stats", DashboardStats);
 
 
 cloneNode():
-	The reason why we need to clone it is that the template can only be used once.
+	The reason why we need to clone it is that a template can only be used once.
 	Cloning it will allow you to use it more than once.
 	it accepts one parameter "deep".
 		Calling cloneNode(true) sets the deep parameter to true which will clone children elements too.
@@ -260,11 +260,11 @@ This is one of the reasons why it's often recommended to use a Web Components li
         <p>Dashboard stats</p>
     </template>
 
-    <script src="index.js"></script>
+    <script src="test.js"></script>
 </body>
 </html>
 
-//index.js
+//test.js
 class DashboardStats extends HTMLElement {
     constructor() {
         super();
@@ -287,12 +287,12 @@ Note that changes to this attribute will not reflect automatically.
 	There is a process to subscribe to changes of attributes
 	however, this is outside of the scope of this introductory chapter.
 
-// creating custom attribute "theme"
+// creating the custom attribute "theme"
 // index.html
 <app-dashboard theme="dark"></app-dashboard>
 
-// reading custom attribute "theme"
-// index.js
+// reading the custom attribute "theme"
+// test.js
 class AppDashboard extends HTMLElement {
     constructor() {
         super();

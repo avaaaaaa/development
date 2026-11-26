@@ -32,7 +32,7 @@ export class Food {
          */
         this.name = name;
         for(let i = 0; i < macros.length; i++){
-            this[macros[i]] = Number.parseInt(macroValues[i]);
+            this[macros[i]] = Number.parseInt(macroValues[i], 10);
         }
     }
 

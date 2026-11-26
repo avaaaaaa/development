@@ -79,7 +79,11 @@ runBtn.addEventListener("click", () => {
     if (isConfettiShown) {
         return false;
     }
-    showConfetti(); //call a fictional function that shows the confetti
+    showConfetti(); // call a fictional function that shows the confetti
     isConfettiShown = true; // set the state variable as true
 });
+
+
+update:
+	for the case above, passing {once: true} as the third argument to the event listener would be a better approach 
 

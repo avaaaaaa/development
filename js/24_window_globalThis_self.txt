@@ -6,7 +6,7 @@ it includes the DOM (document) as well as all the global variables and functions
 "document" is a global variable. When you access "document", you're technically accessing "window.document".
 Because it's a global variable, you can access it with "document", and the browser will resolve that to "window.document".
 if there is a custom variable named "document" (const document = "...";)
-	we can only access the global document variable with "window.document"
+	we can now access the global document variable only with "window.document"
 	it is best to avoid giving custom variables the same name as global variables
 	similar to "document", "name" is also defined by the browser (window.name)
 	thus, avoid using "name" as custom variables
