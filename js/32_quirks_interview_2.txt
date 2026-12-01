@@ -54,9 +54,14 @@ const calculatePerimeter = box.getPerimeter;
 const value = calculatePerimeter(); // ❌ TypeError: Cannot read properties of undefined (reading 'side')
 // "this" is undefined
 
-The value of "this" depends on how the function is being called. When we reassigned box.getPerimeter to a new variable and called that new variable, the caller is not box anymore. So, we lost the context of "this". In this scenario (and when in strict mode), the value of "this" becomes undefined. This is a very weird behavior. You will not encounter it very often but it is something that you encounter once in a while.
+The value of "this" depends on how the function is being called. When we reassigned box.getPerimeter to a new variable and called that new variable, the caller is not box anymore. So, we lost the context of "this". In this scenario (and when in strict mode), the value of "this" becomes undefined. 
 
-we can only access methods and properties through objects. "this" within method refers to the object that is calling the method. but when we assign methods to a variable without binding, "this" becomes undefined. so, one of the most common ways to fix the issue of this's context being lost is using the .bind() method.
+we can only access methods and properties through objects.
+since "this" refers to the object that is calling the method
+	within box.getPerimeteter, "this" becomes box because box is calling getPerimeter
+	but there is no object calling calculatePerimeter, thus "this" becomes undefined
+
+so, one of the most common ways to fix the issue of this's context being lost is using the .bind() method.
 The .bind() method allows you to provide a value for "this":
 
 ...
@@ -114,6 +119,9 @@ Variables defined with let can be reassigned whereas variables defined with cons
 
 When a variable declared with const is assigned to a primitive, it becomes immutable. However, that's not the case when it's assigned to a non-primitive value such as an array or an object.
 
+immutable means the value will be left unchanged and a new value will be produced after the operations performed on them
+so, primitive values are immutable
+
 
 ** What is the difference between null and undefined?
 
@@ -129,12 +137,21 @@ console.log(age); // undefined
 At the moment, the age variable has not received any value yet so it's undefined.
 If you look at the document.querySelector() signature, this method returns an Element from the DOM or null. If it returns null, it means it could not find the element in the DOM. null creates a subtle distinction that the result is specifically nothing (null), rather than yet to be assigned or not assigned.
 
+so, undefined refers to the memory location & address that has no value yet 
+whereas null refers to the nonexistent or invalid memory location & address
+when we say let x; we know there is a memory location we can point at with variable x
+	but there is no value within there yet
+but, let's say when we do a search operation, if there is no item that matches the search pattern,
+	then, this operation will return null, not undefined
+	which refers to the nonexistent memory location
+
 
 ** What is the event loop?
 
-The event loop is a task that keeps checking if there are any items in the callback queue and forwards them to the call stack but only when the call stack is empty.
-
-Review the event loop chapter.
+the event loop is the way tasks are handled by js
+js always checks the state of the callstack and callback queue
+if there is any tasks within the callstack, they will be executed first in LIFO order
+when the callstack is emptied, the tasks from the callback queue will be forwarded to the callstack in FIFO order
 
 
 ** How do you create a deep copy?

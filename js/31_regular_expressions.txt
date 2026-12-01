@@ -40,7 +40,7 @@ to build a pattern
 
 
 * patterns
-frequently used tokens at the quick reference section from https://regex101.com/
+frequently used tokens can be found at the quick reference section in https://regex101.com/
 
 [abc]
 	a single char that is either a, b, or c
@@ -97,7 +97,7 @@ a{2,}
 	capturing group
 	/(abc){2}/ matches "abcabc"
 	/([a-z][0-9]){2}/i matches "A7c3", "b2D1", "a1a1", etc.
-	/(a-c)/ matches "a-c"
+	/(a-c)/ matches "a-c", "...a-c", "a-c..."
 
 /hello world/
 	hello world
@@ -217,7 +217,7 @@ if we want to exactly match "a?b+c", then we should do /a\?b\+c/
 * RegExp.escape(string)
 It escapes any potential regex syntax characters in a string
 returns a new string that can be safely used as a literal pattern (the string will be matched exactly as written)
-for example, dot character $ represents the end of string in regex syntax
+for example, $ represents the end of string in regex syntax
 but if we want to match the exact $ character, we need to escape it
 
 const base = "hello$world";
@@ -226,10 +226,8 @@ const result = new RegExp(search).test(base);
 console.log(result);
 // false, "$" represents the end of the string here
 
-const base = "hello$world";
-const search = "hello$world";
-const result = new RegExp(RegExp.escape(search)).test(base);
-console.log(result);
+const result2 = new RegExp(RegExp.escape(search)).test(base);
+console.log(result2);
 // true, "$"  exactly represents "$" here
 // also, we can escape "$" without .escape() like the following:
 // const search = "hello\\$world";
@@ -318,5 +316,3 @@ console.log(validateUsername("toolongusername")); // false
 // we tried this at regex101 first, and it worked well
 // but this caused unexpected results on vscode and on the course challenge
 // regex101 probably removed that space implicitly, because there was no warning about that space
-
-
