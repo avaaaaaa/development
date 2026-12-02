@@ -18,6 +18,7 @@ orders.set("terrace_5", "delivered");
 orders.set("terrace_10", "paid");
 
 console.log(orders);
+
 Map(3) {
   'table_14' => 'processed',
   'terrace_5' => 'delivered',
@@ -45,6 +46,14 @@ console.log(orders.size); // 3
   [ 'terrace_5', 'delivered' ],
   [ 'terrace_10', 'cancelled' ]
 }
+
+for(const entry of orders.entries()){
+    console.log(entry);
+}
+
+[ 'table_14', 'processed' ]
+[ 'terrace_5', 'delivered' ]
+[ 'terrace_10', 'cancelled' ]
 
 
 ** delete data
@@ -91,7 +100,7 @@ The biggest benefit of using a Map is when you want the keys to be another value
 Object keys are restricted to strings, and that can be a limitation sometimes
 
 For example, Maps let you use numbered ids as keys
-If you were to use an object, the numbers would be converted to a string.
+If you were to use an object, the numbers would be converted to a string implicitly by js.
 That's not a problem for small numbers but it can create issues in the future
 	and you need to remember to convert them to a number.
 
@@ -121,7 +130,7 @@ userRoles.forEach((value, user) => {
 
 ? i don't think this is a good example of using objects as a key
 ? i mean, in this case, we could just add another property to the user objects for user roles instead of creating a map for it
-? we could even create a class for it but, put id, name and role under the constructor()
+? we could even create a class for it by putting id, name and role under the constructor()
 
 
 * map vs object
@@ -134,4 +143,3 @@ If you find yourself needing a use case that Map excels at, then you should use 
 There are also other use cases:
     Map is optimized for frequent access (add/delete). This would be useful if you have extremely large data structures. If you have 500,000 entries, you will most likely not notice any difference.
     Map has other methods that could come in handy: .has(), .keys(), .values(), .entries(), and .clear().
-
