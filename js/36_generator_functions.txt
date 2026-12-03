@@ -34,7 +34,7 @@ values.next(); // {value: 12, done: false}
 values.next(); // {value: undefined, done: true}
 
 
-The done property becomes true when the generator has been exhausted (all the values were returned).
+* The done property becomes true when the generator has been exhausted (all the values were returned).
 It will also become true if the return keyword is used. Here's an example:
 
 
@@ -50,7 +50,7 @@ values.next(); // {value: 10, done: true}
 values.next(); // {value: undefined, done: true}
 
 
-It's important to note that every time you call getData(), a new generator object is returned.
+* It's important to note that every time you call a generator function, a new generator object is returned.
 This is why the code below never advances:
 
 
@@ -64,8 +64,33 @@ getNames().next(); // {value: "Sam", done: false} (another generator object from
 getNames().next(); // {value: "Sam", done: false} (yet another generator object from the same function)
 
 
-You can iterate over generator objects using the for...of syntax:
+* example
 
+function* getData(){
+    yield {id: 1, name: "gg"};
+    yield {id: 2, name: "ff"};  
+}
+
+const values = getData();
+const firstObj = values.next();
+const secondObj = values.next();
+
+console.log(firstObj);
+	{ value: { id: 1, name: 'gg' }, done: false }
+console.log(firstObj.value.id);
+	1
+console.log(firstObj.value.name);
+	gg
+
+console.log(secondObj);
+	{ value: { id: 2, name: 'ff' }, done: false }
+console.log(secondObj.value.id);
+	2
+console.log(secondObj.value.name);
+	ff
+
+
+* You can iterate over generator objects using the for...of syntax:
 
 function* getNames() {
     yield "Sam";
@@ -77,7 +102,19 @@ for (const name of getNames()) {
 }
 
 
-** example
+* you can create an array using a generator function with spread operator
+
+function* getData(){
+    yield {id: 1, name: "gg"};
+    yield {id: 2, name: "ff"};  
+}
+
+const x = [...getData()];
+console.log(x);
+[ { id: 1, name: 'gg' }, { id: 2, name: 'ff' } ]
+
+
+* example
 Let's say you need to create a function that rolls a dice. You can create a generator function for that:
 
 
@@ -111,7 +148,7 @@ The remaining 98 were not generated.
 Assuming rollDice() was performing some expensive work, this would be a big win for performance.
 
 
-** example
+* example
 Use the provided HTML files to show the directions (without the distance) one by one in the provided ul when the user clicks on the next button. Each direction should be a new li element.
 
 Also, disable the Next button when there are no more directions to show.
@@ -162,7 +199,9 @@ nextButton.addEventListener("click", renderNextMove);
 </html>
 
 
-* Generators also support the yield* expression which can be used inside a generator function to incorporate values produced by another generator into the current one.
+* yield* expression
+we can use it to call another generator function within a generator function
+thus, we can incorporate the values produced by another generator into the current one.
 
 
 function* generator1() {
@@ -172,7 +211,7 @@ function* generator1() {
 
 function* generator2() {
   yield 1;
-  yield* generator1()
+  yield* generator1();
   yield 4;
 }
 

@@ -4,7 +4,7 @@ Currying is a technique that breaks a function with multiple parameters into a s
 	each taking ONLY ONE parameter
 When you use currying, you create a chain of specialized functions, where each function handles one piece of data. You can then call these functions one after the other to get the final result.
 
-Closures are at the heart of currying in JavaScript. When a function takes some parameters and returns a new function that takes more parameters, it creates a closure over those initial parameters. This closure allows the inner function to remember the values of the previous parameters, even after the outer function has completed execution.
+Closures are at the heart of currying in JavaScript. When a function takes some parameters and returns a new function that takes more parameters, it creates a closure over those initial parameters. This closure allows the inner function to get the values of the previous parameters, even after the outer function has completed execution.
 
 
 Let's say we have a function sum that adds two numbers:
@@ -120,4 +120,4 @@ const filterByPriceRange = (minPrice) => (maxPrice) => (products) => {
 
 // sample usage
 const productsBetween1and100 = filterByPriceRange(1)(100)(products);
-console.log(productsBetween10and100);
+console.log(productsBetween1and100);

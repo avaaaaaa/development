@@ -10,7 +10,7 @@ Because of that, you can run the code as many times as you want and get the same
 
 In general, functional programming shines in data transformation use cases. For example, when you need to filter out some values, transform the remaining ones, and then make computations.
 
-If you plan on using functional programming, you can also rely on libraries specifically designed for that task such as ramdajs.com and lodash.com.
+If you plan on using functional programming, you can also rely on the libraries specifically designed for that task such as ramdajs.com and lodash.com.
 
 
 ** example

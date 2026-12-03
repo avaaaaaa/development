@@ -22,7 +22,16 @@ const set = new Set(numbers);
 console.log(set); // Set(4) {1, 2, 3, 4}
 
 
-** iteration
+* add a value
+const set = new Set();
+set.add(1);
+
+
+* remove a value
+set.delete(1);
+
+
+* iteration
 const tags = new Set();
 tags.add("JavaScript");
 tags.add("Tutorial");
@@ -32,7 +41,7 @@ tags.forEach(tag => {
 });
 
 
-** iteration
+* iteration
 for (const tag of tags) {
 	console.log(tag); // "JavaScript", then "Tutorial"
 }
@@ -40,3 +49,6 @@ for (const tag of tags) {
 
 *.has()
 The .has(value) method, allows you to quickly check whether the set contains a certain value or not. This is generally quicker than arrays (but remember that you will probably not feel the difference unless you're storing millions of items).
+
+console.log(tags.has("JavaScript")); // true
+console.log(tags.has("javascript")); // false
