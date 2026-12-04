@@ -1,12 +1,14 @@
 * "immediately invoked function expressions" is abbreviated as IIFE
-The IIFE pattern was a way to avoid variables declared with "var" from becoming global variables.
+The IIFE pattern was a way to avoid the variables declared with "var" from becoming global variables.
 you might still see it on the web, and, there might be some specific scenarios for it in front-end libraries/frameworks
 
 syntax of IIFE:
 
 (function() {
-    var name = "Alex";
+    var myName = "Alex";
+    console.log(myName); // Alex
 })(); // note the () the end
+// myName is not accessible here
 
 There's 3 things we can notice in the IIFE:
     The function definition: function() { ... }.

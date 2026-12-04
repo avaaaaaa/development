@@ -33,7 +33,7 @@ grades.forEach(function(grade) {
 }//B);//A
 
 // A, there is ; at the end of the function call grades.forEach()
-// B, there is not ; at the end the function definition that is used as callback function
+// B, there is not ; at the end the function definition that is used as a callback function
 
 
 * prettier can format your code automatically

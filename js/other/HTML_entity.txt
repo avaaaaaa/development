@@ -1,7 +1,7 @@
 we can use html entities in js to put symbols on web pages
 web browsers will render these entities and put the symbol afterwards
 this is different from putting symbols on the console with unicode characters
-we are trying to put these symbols on actual web page
+we are trying to put these symbols on the actual web page
 
 they start with &(ampersand) and ends with semi-colon(;)
 &copy; for copyright symbol (©)
@@ -9,10 +9,19 @@ they start with &(ampersand) and ends with semi-colon(;)
 
 let x = "&copy;";
 console.log(x);
-// '&copy;'
+// the output is: '&copy;'
 // as explained earlier, html entities are used to put symbols on web pages i.e. html files
 // so, 'x' won't be shown as copyright symbol on the console
-// to do that, we can use unicode equivalent -> let x = "\u{00A9}";  // '©'
+// to do that, we can use the unicode equivalent -> let x = "\u{00A9}";  // '©'
+
+
+* example
+
+create an html file and put the following code:
+<h1>&copy;</h1>
+
+then open this html file
+you will see the copyright symbol on the page
 
 
 * example
