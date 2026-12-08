@@ -7,10 +7,12 @@ myString.endsWith()
 myString.split()
 myString.at()
 myString.substring()
+	same with myString.slice()
 myString.replace()
 myString.replaceAll()
 myString.padStart()
 myString.padEnd()
+myString.repeat()
 
 
 ** myString.split()

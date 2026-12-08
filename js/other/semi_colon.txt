@@ -25,6 +25,7 @@ don't use semi-colons at the end of function and class definitions & if-conditio
 	...
 	}
 
+
 *
 let grades = [10, 5, 15, 20];
 
