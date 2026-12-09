@@ -1,13 +1,23 @@
 * array methods
-push, includes, toString, at,
-filter, find, join, forEach,
-map, reduce, every, some
-toSpliced
+push, unshift, pop, shift, includes,
+toString, at, indexOf, filter, find, join
+forEach, map, reduce, every, some,
+toSpliced, concat, slice, splice
+reverse, sort
 
 
-** Array.push(item)
+** array.unshift(item)
+adds item at the beginnign of the array
+returns the length of the mutated array
+
+const x = [1, 2];
+console.log(x.unshift(0)); // 3
+console.log(x); // [0, 1, 2]
+
+
+** array.push(item)
 adds item at the end of the array
-returns the length of the updated array
+returns the length of the mutated array
 
 const x = [1, 2]
 let lengthOfX = x.push(3);
@@ -21,14 +31,30 @@ console.log(lengthOfX, x);
 lengthOfX = x.push([6, 7]);
 console.log(lengthOfX, x);
 // x = [1, 2, 3, 4, 5, [6, 7]], lengthOfX = 6
-	
 
-** Array.includes(item)
+
+** array.pop()
+removes & returns the last item of the array
+
+const x = [1, 2];
+console.log(x.pop()); // 2
+console.log(x); // [1]
+
+
+** array.shift()
+removes & returns the first item of the array
+
+const x = [1, 2];
+console.log(x.shift()); // 1
+console.log(x); // [2]
+
+
+** array.includes(item)
 returns true if the item is in the array
 returns false otherwise
 
 
-** Array.toString()
+** array.toString()
 const x = [1, 2, 3, [4, 5]]
 x.toString();  // '1,2,3,4,5'
 
@@ -36,18 +62,30 @@ const y = [1, true, "hey"];
 y.toString();  // '1,true,hey'
 
 
-** Array.at(index)
+** array.at(index)
 returns the item at the index of the array
 negative indices count back from the last item
+returns undefined if index exceeds the array boundry
 
 const users = ["Sam", "Alex", "Charley", "Blane", "Crane"];
 users.at(0); //"Sam"
 users.at(1); //"Alex"
 users.at(-2); //"Blane"
 users.at(-1); //"Crane"
+users.at(5); // undefined
+users.at(-6); // undefined
 
 
-** Array.filter()
+** array.indexOf(item)
+returns the index of the first occurence of item in the array
+returns -1 if item does not exist in the array
+
+const users = ["Sam", "Alex", "Charley", "Sam"];
+users.indexOf("Sam"); // 0
+users.indexOf("sam"); // -1
+
+
+** array.filter()
 returns an array that have the items of the base array that satisfies the specified condition
 returns [] if there is no item in the base array satisfies the condition
 
@@ -57,7 +95,7 @@ const filteredNumbers = numbers.filter(function(number){
 });  // [14, 11]
 
 
-** Array.find()
+** array.find()
 returns the only first item of the array that satisfies the condition
 returns undefined otherwise
 
@@ -67,11 +105,11 @@ const firstAboveTen = numbers.find(function(number){
 });  // 14
 
 
-** Array.join(char)
+** array.join(char)
 combines array items with char into a string
-myArray = [1, "0", true]
-myString = myArray.join(", ") // "1, 0, true"
-myString = myArray.join(";")  // "1;0;true"
+myarray = [1, "0", true]
+myString = myarray.join(", ") // "1, 0, true"
+myString = myarray.join(";")  // "1;0;true"
 let array = [[1, 2], [3, 4]]
 array.join(",")  // "1,2,3,4"
 array.join(" A ")  // "1,2 A 3,4"
@@ -81,20 +119,20 @@ let array = [1, 2, 3, 4]
 let csvString = array.join(", ")  // "1, 2, 3, 4"
 
 
-** Array.forEach(function)
+** array.forEach(function)
 calls the function for every item in the array
 useful when we want to check the value of every single item in the array
 see iteration
 
 
-** Array.map(function)
+** array.map(function)
 transforms the array by using the function
 we want to create another array based on the array calling this function
 we don't need to access every single item and check their values
 	thus, iteration is not needed
 
 let array = [1, 2, 3]
-let doubleArray = array.map(function(item){
+let doublearray = array.map(function(item){
 	return item * 2
 	})  // [2, 4, 6]
 
@@ -120,13 +158,13 @@ export const renderTableRows = rows => {
 
 export const getDropdown = (countries) => {
     console.log(countries);
-    const optionsArray = countries.map(country =>{
+    const optionsarray = countries.map(country =>{
         const inLowerCase = country.toLowerCase();
         const inCapital = inLowerCase[0].toUpperCase() + inLowerCase.substring(1);
         return `<option value="${inLowerCase}">${inCapital}</option>`
     });
-    console.log(optionsArray);
-    return `<option value="">Please select</option>` + optionsArray.join("");
+    console.log(optionsarray);
+    return `<option value="">Please select</option>` + optionsarray.join("");
 }
 // ["Netherlands", "Japan", "Mongolia"] will be the argument
 
@@ -137,7 +175,7 @@ export const getDropdown = (countries) => {
 // see https://learnjavascript.online/app.html?id=1549
 
 
-** Array.reduce(reducerFunction, initialValue)
+** array.reduce(reducerFunction, initialValue)
 it will reduce the array into a single value
 reducerFunction takes 2 parameters: total, current
 	"total" is the current result of the reduce at the time
@@ -165,7 +203,7 @@ const sumOfOdds = numbers.reduce((total, current) => {
 }, 0);
 
 
-** Array.every(callback)
+** array.every(callback)
 returns true if every item in the array returns true from the callback
 returns false otherwise
 
@@ -173,7 +211,7 @@ const isAllEven = [1, 2, 4].every(number => number % 2 === 0);  // false
 const isAllEven = [0, 2, 4].every(number => number % 2 === 0);  // true
 
 
-** Array.some(callback)
+** array.some(callback)
 returns true if any item in the array returns true from the callback
 returns false otherwise, i.e. if every item in the array returns false
 
@@ -181,7 +219,7 @@ const isThereOdd = [0, 2, 4].some(number => number % 2 === 1);  // false
 const isThereOdd = [1, 2, 4].some(number => number % 2 === 1);  // true
 
 
-** Array.toSpliced(start[, skipCount])
+** array.toSpliced(start[, skipCount])
 removes [start, start + skipCount) portion of the array
 "skipCount" is optional, if omitted, removes from "start" until the end of the array
 the base array is not modified, a new array will be returned
@@ -196,6 +234,76 @@ numbers.toSpliced(1, 2);  // [8, 6]
 numbers.toSpliced(-1);    // [8, 12, 14]
 numbers.toSpliced(-2);    // [8, 12]
 numbers.toSpliced(-2, 1); // [8, 12, 6]
+
+
+** array.concat()
+
+const first = [0, 1, 2];
+const second = [3, 4, 5];
+const third = [6, 7, 8];
+
+const concatAll = first.concat(second, third);
+console.log(concatAll);
+
+[
+  0, 1, 2, 3, 4,
+  5, 6, 7, 8
+]
+
+
+** array.slice(start=0, end=array.length)
+the same as string.slice()
+the original array remains unchanged
+returns start index is included, end index is excluded
+
+const array = [1, 2, 3];
+slice()
+	[1, 2, 3]
+slice(0)
+	[1, 2, 3]
+slice(1)
+	[2, 3]
+slice(2)
+	[3]
+slice(3)
+	[]
+slice(0, 2)
+	[1, 2]
+slice(1, 2)
+	[2]
+
+
+** array.splice(start=0, count=0, ...items)
+removes the items between [start, start + count)
+adds ...items in the place of removed items
+returns the array containing the removed items
+modifies the original array
+
+const array = [1, 2, 3, 4, 5];
+console.log(array.splice(0, 2));
+	[ 1, 2 ]
+console.log(array);
+	[ 3, 4, 5 ]
+
+const array = [1, 2, 3, 4, 5];
+console.log(array.splice(0, 2, "a", "b"));
+	[ 1, 2 ]
+console.log(array);
+	[ 'a', 'b', 3, 4, 5 ]
+
+
+** array.reverse()
+[4, 2, 3, 10, 9].reverse();
+	[ 9, 10, 3, 2, 4 ]
+
+
+** array.sort()
+[4, 2, 3, 10, 9].sort();
+	[ 10, 2, 3, 4, 9 ]
+[4, 2, 3, 10, 9].sort((a, b) => a - b);
+	[ 2, 3, 4, 9, 10 ]
+[{id: 4}, {id: 2}, {id: 7}, {id: 1}].sort((item1, item2) => item1.id - item2.id);
+	[ { id: 1 }, { id: 2 }, { id: 4 }, { id: 7 } ]
 
 
 * iteration
@@ -241,7 +349,7 @@ grades.forEach(function(grade){
 console.log(sum)
 
 
-**
+** example
 function sumOddNumbers(numbers) {
     let s = 0;
     numbers.forEach(function(number){

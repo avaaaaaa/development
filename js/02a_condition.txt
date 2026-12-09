@@ -1,20 +1,41 @@
 * boolean operators
 <, <=, >, >=
-=== (equality)
-!== (not equality)
+=== (strict equal)
+!== (not strict equal)
 
-== can be used for equality check aswell but it has many flaws
+
+* boolean expressions
+they have the operands combined with boolean operators
+these expressions yield boolean value i.e true or false
+
+let x = 1 > 2  // x is false
+let y = "abc" === "abC"  // y is false
+
+
+* logical operators
+we can combine multiple boolean expressions with logical operators
+||(or), &&(and), !(not)
+let x = !(2 < 1)        // x is true, let x = ! 2 < 1 also works
+let y = 1 > 2 || 1 < 3  // y is true
+let z = 1 > 2 && 1 < 3  // z is false
+
+
+* == vs ===
+== can be used for equality check aswell but it permits type coercion
+thus, it can give unexpected results
+but === does not allow type coercion
+it means it will return true if operands are the same data type and they have the same value
 so it is recomended to use === instead of ==
 2 == "2"; // true
 2 === "2"; // false
 
 
-* negative zero is equal to zero
--0 === 0;  // true
+* negative or positive zero is equal to zero
+-0 === 0; // true
++0 === 0; // true
 
 
 * strict equal vs deep equal
-=== operand performs strict equal
 and this operation compares references when one of its operands is an object
 that's why two different object is not strict equal even if their properties are exactly the same
 two different objects are said to be deep equal if their properties are exactly the same
@@ -23,17 +44,13 @@ deep equal is too slow to be used in front-end frameworks/libraries
 see * array equality in 04a_array, * object equality in 05a_object
 
 
-*
-if(1), if(-1), if("h"), if([]), if({}) -> true
+* truthy & falsy values
+if(1), if(-1), if("h"), if([]), if({}) -> true, these are called truthy values
 if(0), if(""), if(null), if(undefined), if(NaN) -> false, these are called falsy values
-
-
-*
-boolean expressions are where operands combined with boolean operators
-these expressions yield boolean value i.e true or false
-
-let x = 1 > 2  // x is false
-let y = "abc" === "abC"  // y is false
+The easiest way to check if a value is truthy or falsy is to apply two not operations to it using !!
+	meaning “not not,” a double negative
+	!!1, !!"a" evaluates true
+	!!0, !!"" evaluates false
 
 
 * if, else if, else
@@ -54,14 +71,6 @@ if(boolean_expression){
 // "else" and "else if" are optional
 // there can be multiple "else if" as seen
 // but can only be one "else"
-
-
-* logical operators
-we can combine multiple boolean expressions with logical operators
-||(or), &&(and), !(not)
-let x = !(2 < 1)        // x is true, let x = ! 2 < 1 also works
-let y = 1 > 2 || 1 < 3  // y is true
-let z = 1 > 2 && 1 < 3  // z is false
 
 
 * using && as an if-condition
