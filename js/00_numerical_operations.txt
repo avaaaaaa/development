@@ -1,4 +1,4 @@
-* some basic operations
+* some basic math operators
 %, division remainder
 *, multiply
 /, divide
@@ -30,6 +30,26 @@ let y = 1_000_000;
 let z = 100000_0;
 x == y; // true
 x == z; // true
+
+
+* floating-point arithmetic
+if you’re writing an application that works with monetary values, it could be a problem if $0.10 and $0.20 didn’t sum
+to exactly $0.30. In this case, the usual solution is to convert your monetary values to cents (or the equivalent smallest denomination) before doing any math on them. For example, the number 0.10, representing an amount of
+dollars, would become 10, representing an amount of cents.
+
+
+* prefix incrementing & decrementing
+let x = 0;
+let y = x++;
+// y is 0
+// x is 1
+
+
+* postfix incrementing & decrementing
+let x = 0;
+let y = ++x;
+// y is 1
+// x is 1
 
 
 * string to number, or vice versa

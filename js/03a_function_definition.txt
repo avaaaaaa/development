@@ -1,3 +1,6 @@
+* a function name without parentheses refers to the function object itself
+a function name with parentheses calls the function
+
 function sum1(a, b){
 	return a + b;
 }

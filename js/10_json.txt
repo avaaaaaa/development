@@ -52,4 +52,11 @@ const person = {
     age: 32
 };
 const string = JSON.stringify(person);
-console.log(string); //'{"firstName":"Sam","lastName":"Green","age":32}'
+console.log(string); // '{"firstName":"Sam","lastName":"Green","age":32}'
+
+console.log(JSON.stringify(person, null, 2));
+{
+  "firstName": "Sam",
+  "lastName": "Green",
+  "age": 32
+}

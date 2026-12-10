@@ -1,9 +1,21 @@
 * array methods
-push, unshift, pop, shift, includes,
+entries, push, unshift, pop, shift, includes,
 toString, at, indexOf, filter, find, join
 forEach, map, reduce, every, some,
 toSpliced, concat, slice, splice
 reverse, sort
+
+
+** array.entries()
+
+const array = ["a", "b", "c"];
+for(const [index, item] of array.entries()){
+    console.log(`array[${index}] is ${item}`);
+}
+
+array[0] is a
+array[1] is b
+array[2] is c
 
 
 ** array.unshift(item)
