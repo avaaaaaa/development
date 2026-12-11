@@ -121,3 +121,36 @@ const filterByPriceRange = (minPrice) => (maxPrice) => (products) => {
 // sample usage
 const productsBetween1and100 = filterByPriceRange(1)(100)(products);
 console.log(productsBetween1and100);
+
+
+** example
+const addSuffix = suffix => text => text + suffix;
+
+const exciting = addSuffix("!!!");
+const puzzling = addSuffix("???");
+const winking = addSuffix(" ;-)");
+const text = "hello";
+
+console.log(exciting(text));
+console.log(puzzling(text));
+console.log(winking(text));
+
+// output:
+hello!!!
+hello???
+hello ;-)
+
+
+** example
+const makeWrapper = prefix => suffix => text => prefix + text + suffix;
+
+const bracketsWrapper = makeWrapper("[")("]");
+const bracesWrapper = makeWrapper("{")("}");
+const text = "hello";
+
+console.log(bracketsWrapper(text));
+console.log(bracesWrapper(text));
+
+// output:
+[hello]
+{hello}

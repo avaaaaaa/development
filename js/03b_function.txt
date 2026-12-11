@@ -20,6 +20,30 @@ myFunc2(2, 3)
 // arguments are the actual values passed to the function when calling functions
 
 
+** variable number of arguments
+we can pass a variable number of arguments to functions with the rest parameter (...)
+the rest parameter has to be the last parameter listed in the function definition
+
+
+const greet = (name, ...hobbies) => {
+    console.log(hobbies);
+    return `I am ${name} and i like ${hobbies.join(", ")}`;
+}
+
+const message = greet("gg", "art", "gaming", "sports");
+console.log(message);
+
+// output:
+[ 'art', 'gaming', 'sports' ]
+I am gg and i like art, gaming, sports
+
+const sum = (...numbers) => numbers.reduce((total, current) => total + current, 0);
+console.log(sum(1, 2, 3, 4));
+
+// output:
+10
+
+
 * function as a parameter
 functions can be passed as a parameter
 
@@ -198,6 +222,27 @@ console.log(f())
 it is a function that is passed as an argument, and that will be called by the programming language (sometimes at a later stage)
 check iteration from 04_array.txt
 
+
 * anonymous function
 it is a function without a name
 check iteration from 04_array.txt
+
+
+* calling a function multiple times
+
+const callMultipleTimes = (times, callback) => {
+    for(let i = 0; i < times; i++){
+        callback(i+1);
+    }
+}
+
+const func = i => {
+    console.log(`called ${i} time(s)`);
+}
+
+callMultipleTimes(3, func);
+
+// output:
+called 1 time(s)
+called 2 time(s)
+called 3 time(s)

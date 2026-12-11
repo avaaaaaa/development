@@ -73,11 +73,6 @@ value === null;
 value === undefined;
 
 
-* expression
-combination of values, variables or functions with operators which yield a value
-examples of expression: 1 + 2, a + b, c + 3, a > b, c < 10
-
-
 * naming convension for variables
 names are case-sensitive in js -> "aB" is not equal to "ab"
 variables are named in lowerCamelCase conventionally -> myNameYourAge, yourAgeMyName
@@ -93,3 +88,66 @@ starts with a letter or an underscore(_)
 let x = 1
 let x = 3
 // SyntaxError: Identifier 'x' has already been declared.
+
+
+* operator
+Reserved syntax consisting of punctuation or alphanumeric characters that carries out built-in functionality
+example: +, -, *, /, =, ++, --, +=, -=, *=, /=
+
+
+* operand
+An operand is the part of an instruction representing the data manipulated by the operator.
+For example, when you add two numbers, the numbers are the operand and "+" is the operator.
+
+
+* expression
+combination of values, variables or functions with operators which evaluates to a value
+examples of expression: 1 + 2, a + b, c + 3, a > b, c < 10
+
+
+* evaluation
+determining the value of an expression
+For example, 1 + 2 is an expression that evaluates to the number 3.
+1 > 2 evaluates to boolean false
+
+
+* type coercion
+in the cases where the operands with different data types are used in the same expression,
+javascript can automatically convert one operand into another operand's type to evaluate the result
+== allows type coercion but === does not
+>"Current score: " + 10;
+	"Current score: 10"
+	10 becomes "10"
+>100 + true;
+	101
+	true becomes 1
+>0 == false;
+	true
+	false becomes 0
+
+
+* order of operations
+When you have multiple operators, JavaScript uses the standard mathematical PEMDAS
+(parentheses, exponents, multiplication, division, addition, subtraction) rule to determine the order of calculations.
+
+
+* whitespace
+it refers to characters that wouldn’t require any ink to print, such as spaces, tabs or newlines
+
+
+* common escape sequences
+\'
+	to be able to put ' within ''
+\"
+	to be able to put " within ""
+\\ Backslash
+	to be able to print out \ character
+\n Newline
+	to be able to print out the newline character
+\t Tab
+	to be able to print out the tab character 
+we don't need to escape ' or " within a template string (`...`)
+
+
+* two spaces for indentation is more common in modern JavaScript code
+

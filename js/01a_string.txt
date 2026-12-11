@@ -98,3 +98,18 @@ let x = 22;
 let string = x + "";
 console.log(x, string);
 // 22 '22'
+
+
+* string comparision
+>"cat" < "dog";
+	true
+>"abc" > "abbcdef";
+	true
+The first comparison evaluates to true because the first letter of cat comes
+before the first letter of dog in the alphabet. In the second comparison, the
+first two characters of the strings are the same, but looking at the third
+character, c is later in the alphabet than b, so the first string is considered
+greater. It doesn’t matter that the second string is longer; JavaScript
+compares the strings character by character and stops the comparison as
+soon as it’s found a difference.
+

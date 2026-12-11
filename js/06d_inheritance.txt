@@ -5,6 +5,7 @@ thus they won't be repeated in the child class definition
 a child class have one or more functionality & property that differs from its parent
 	so every child is also parent type, but not vise verca
 	for example every student is a human, but not every human is a student
+child classes are also called "subclasses", parent classes are also called "superclasses"
 
 // Human is the parent class of Student and Doctor classes
 // Student and Doctor are the child classes of Human class

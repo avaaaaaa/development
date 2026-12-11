@@ -6,7 +6,7 @@
 
 * boolean expressions
 they have the operands combined with boolean operators
-these expressions yield boolean value i.e true or false
+these expressions evaluate to a boolean value i.e true or false
 
 let x = 1 > 2  // x is false
 let y = "abc" === "abC"  // y is false
@@ -18,6 +18,12 @@ we can combine multiple boolean expressions with logical operators
 let x = !(2 < 1)        // x is true, let x = ! 2 < 1 also works
 let y = 1 > 2 || 1 < 3  // y is true
 let z = 1 > 2 && 1 < 3  // z is false
+
+! operator has higher precedence over && and ||
+	!true || !false is:
+	false || true is:
+	true
+
 
 
 * == vs ===
