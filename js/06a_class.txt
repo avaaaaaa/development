@@ -52,6 +52,12 @@ let user1 = new User();
 let user2 = new User();
 
 
+* instanceof keyword
+<object_name> instanceof <class_name>
+returns true if the object is an instance of that class
+returns false otherwise
+
+
 * instance variables, instance methods, constructor with parameters
 instance variables are the variables the object have and can modify them for itself
 instance methods are the functions the object can call them for itself
