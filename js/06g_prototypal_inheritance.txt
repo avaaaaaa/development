@@ -48,3 +48,84 @@ when you access a method on an instance, js walks up the prototype chain until i
 
 
 * In practice, you will almost always use "extends". It covers nearly every real-world case, it's easier to read, and it's what other developers will expect to see in your codebase. The cherry-picking ability of prototypal inheritance is rarely needed in modern JavaScript.
+
+
+* overriding example
+
+function Person(name){
+    this.name = name;
+}
+
+Person.prototype.greet = function () {
+    console.log(`[Person] My name is ${this.name}`);
+}
+
+
+const person = new Person("gg");
+person.greet();
+
+
+const student = new Person("ff");
+student.greet = function () {
+    console.log(`[Student] My name is ${this.name}`);
+}
+student.greet();
+
+// output:
+[Person] My name is gg
+[Student] My name is ff
+
+
+* __proto__ property
+<object>.__proto__
+we can access the [[Prototype]] of an object with its __proto__ property
+
+
+* [[Prototype]]
+all the methods of an object are linked to the object via [[Prototype]]
+
+class Person{
+	constructor(name, age){
+		this.name = name;
+		this.age = age;
+	}
+	move(){}
+	eat(){}
+	sleep(){}
+}
+
+const person = new Person("gg", 20);
+console.log(person); // check the output on the browser console
+
+// output:
+Person
+	age: 20
+	name: "gg"
+	[[Prototype]]: Object
+		constructor: class Person
+		eat: ƒ eat()
+		move: ƒ move()
+		sleep: ƒ sleep()
+		[[Prototype]]: Object
+
+
+* Walking the Prototype Chain
+When you ask for a property or method from an object, JavaScript first looks on the object itself.
+then on the prototype of the object,
+then on the prototype of the prototype of the object,
+until it hits Object.prototype.
+This process is known as walking the prototype chain
+
+kiki.name;
+'Kiki'
+kiki.sayHello();
+Miaow! My name is Kiki.
+undefined
+kiki.hasOwnProperty("name");
+true
+
+First, we access the name property, which is set directly on kiki itself.
+Second, we call the sayHello method, which is found on the kiki object’s
+prototype. To call this method, JavaScript first checks on kiki and then, not
+finding it, checks on its prototype. Third, we call hasOwnProperty,
+a method from Object.prototype, which is the kiki object’s prototype’s prototype

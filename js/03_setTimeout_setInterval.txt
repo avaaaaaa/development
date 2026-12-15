@@ -1,0 +1,54 @@
+* setTimeout(callback, milliseconds)
+runs the callback after milliseconds
+returns the id of the Timeout object that is responsible for that operation
+
+
+* clearTimeout(id)
+stops the setTimeout() operation that returns id
+
+
+* example
+
+const sayHello = () => {
+    console.log("Hello");
+}
+
+const id = setTimeout(sayHello, 1000);
+
+//clearTimeout(id);
+
+// prints "Hello" on the console after 1000 ms
+// if clearTimeout() line is uncommented, sayHello() won't be called after 1000 ms
+
+
+* setInterval(callback, milliseconds);
+runs the callback for every milliseconds
+returns the id of the Timeout object that is responsible for that operation
+
+
+* clearInterval(id)
+stops the setInterval() operation that returns id
+
+
+* example
+
+const intervalMS = 500;
+const stopMS = 3000;
+let timer = intervalMS;
+
+const id = setInterval(() => {
+    console.log(`${timer} ms passed.`);
+    timer += intervalMS;
+    if(timer > stopMS){
+        clearInterval(id);
+    }
+}, intervalMS);
+
+// output:
+500 ms passed.
+1000 ms passed.
+1500 ms passed.
+2000 ms passed.
+2500 ms passed.
+3000 ms passed.
+

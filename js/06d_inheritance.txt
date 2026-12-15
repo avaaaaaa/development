@@ -150,3 +150,9 @@ child.printNumber(1);
 // i was curious if the parent method will be called or not in this case
 // but no, the overridden version is called still
 
+
+* instanceof keyword
+<object_name> instanceof <class_name>
+returns true if the object is an instance of that class
+returns false otherwise
+
