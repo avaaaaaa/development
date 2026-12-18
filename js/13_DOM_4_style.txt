@@ -29,3 +29,107 @@ banner.style.display = "none";
 
 // Show the element by resetting its display
 banner.style.display = ""; //or "initial"
+
+
+* reading css properties with js
+element.style returns the inline style on the element
+so, it won't be possible to read the values from the .css file
+to actually read the values from .css file, use getComputedStyle()
+notice that inline style overrides the .css file on the "left" property
+
+<div id="box" style="left: 10px;"></div>
+
+#box{
+left: 50px;
+top: 50px;
+}
+
+const box = document.querySelector("#box");
+console.log(box.style.left); // "10px"
+console.log(box.style.top); // ""
+
+console.log(getComputedStyle(box).left); // "10px"
+console.log(getComputedStyle(box).top); // "50px"
+
+
+* move the box with arrow keys
+// index.html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>new day new world</title>
+    <link href="index.css" rel="stylesheet">
+  </head>
+  <body>
+    <div id="box"></div>
+    <script src="test.js"></script>
+  </body>
+</html>
+
+// index. css
+#box{
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    background-color: hotpink;
+}
+
+// test.js
+const box = document.querySelector("#box");
+const boxStyle = box.style;
+const pixel = 10;
+
+const getXBoxCoordinate = () => Number.parseInt(getComputedStyle(box).left);
+const getYBoxCoordinate = () => Number.parseInt(getComputedStyle(box).top);
+
+
+const updateXBoxCoordinate = dx => {
+    const currentX = getXBoxCoordinate();
+    const updatedX = dx + currentX;
+    box.style.left = updatedX + "px";
+}
+
+const updateYBoxCoordinate = dy => {
+    const currentY = getYBoxCoordinate();
+    const updatedY = dy + currentY;
+    box.style.top = updatedY + "px";
+}
+
+document.documentElement.addEventListener("keydown", 
+    event => {
+        if(event.key === "ArrowLeft"){
+            updateXBoxCoordinate(-pixel);
+        } else if(event.key === "ArrowRight"){
+            updateXBoxCoordinate(pixel);
+        } else if(event.key === "ArrowUp"){
+            updateYBoxCoordinate(-pixel);
+        } else if(event.key === "ArrowDown"){
+            updateYBoxCoordinate(pixel);
+        }
+    }
+);
+
+
+* make a box to follow the mouse move
+
+<div id="box"></div>
+
+#box{
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 10px;
+    height: 10px;
+    background-color: hotpink;
+}
+
+const box = document.querySelector("#box");
+document.documentElement.addEventListener("mousemove", 
+    event => {
+        box.style.left = event.clientX + "px";
+        box.style.top = event.clientY + "px";
+    }
+);
+
