@@ -87,3 +87,13 @@ document.addEventListener("keyup", event => {
 });
 // event.key is the button that was pressed on
 // press esc, shift, ctr, f5, letter buttons and see the console output
+
+
+* log the mouse coordinates while mouse moving
+adding "mousemove" event to the <html> element since it encapsulates all the page
+
+document.documentElement.addEventListener("mousemove", 
+    event => {
+        console.log(`x: ${event.clientX}, y: ${event.clientY}`);
+    }
+);

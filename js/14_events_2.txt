@@ -102,3 +102,46 @@ We then use event.target (the element that was actually clicked) along with the 
 The .matches(selector) method is available on any element and returns true if the element matches the given CSS selector, false otherwise. It accepts the same selectors you'd use with querySelector().
 
 
+* sentence builder
+click on the list items to build a sentence
+
+// test.js
+document.querySelector("#word-list").addEventListener("click",
+    event => {
+        if(event.target.matches("li")){
+            document.querySelector("#sentence").textContent += event.target.textContent + " ";
+        }
+    }
+);
+
+// index.html
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="index.css" rel="stylesheet">
+    <title>new day new world</title>
+  </head>
+  <body>
+    <ul id="word-list">
+      <li>The</li>
+      <li>Dog</li>
+      <li>Cat</li>
+      <li>Is</li>
+      <li>Was</li>
+      <li>And</li>
+      <li>Hungry</li>
+      <li>Green</li>
+    </ul>
+    <p id="sentence"></p>
+    <script src="test.js"></script>
+  </body>
+</html>
+
+// index.css
+li{
+    width: min-content;
+}
+li:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}
