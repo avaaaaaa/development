@@ -5,6 +5,19 @@ you can access the DOM in js with the "document" variable
 you can access the <body> tag in js with "document.body"
 you can access the <html> tag in js with "document.documentElement"
 
+When web browsers load an HTML file, they create an internal model of
+the elements known as the Document Object Model, or DOM. (Remember,
+document is just another word for a web page.) Unlike the HTML file itself,
+which is a static text file, the DOM is a dynamic model of the page, and you
+can modify it using JavaScript
+
+Web browsers allow you to modify the DOM using JavaScript with the DOM API
+This API provides a set of methods and properties for interacting with
+the DOM. A lot of these methods and properties are found on the "document"
+object, an object provided by the DOM API that represents the current
+document (that is, the web page)
+For example, document.title allows you to get and set the title of the current tab
+
 
 * selecting a single item from the DOM
 document.querySelector("your-CSS-selector-here");
